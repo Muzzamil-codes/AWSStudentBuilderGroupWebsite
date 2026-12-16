@@ -13,13 +13,14 @@ const modules = new Map<Name, unknown>();
 const cacheName = 'cbit-motion-v1';
 const minMbps = 1.5;
 
-function canDownload(qa: boolean) {
+function canDownload(qa: boolean, manual: boolean) {
   if (
     !navigator.onLine ||
     connection?.saveData ||
-    /^(slow-2g|2g|3g)$/.test(connection?.effectiveType ?? '') ||
+    /^(slow-2g|2g)$/.test(connection?.effectiveType ?? '') ||
+    (!manual && (connection?.effectiveType === '3g' ||
     (connection?.downlink ?? Infinity) < minMbps ||
-    (connection?.rtt ?? 0) > 300
+    (connection?.rtt ?? 0) > 300))
   )
     return false;
   if (qa) return true;
@@ -41,10 +42,13 @@ function canDownload(qa: boolean) {
     .sort((a, b) => b.responseEnd - a.responseEnd)
     .slice(0, 2);
   return (
-    samples.length === 2 &&
+    (manual || samples.length === 2) &&
     samples.every((entry) => {
-      const ms = entry.responseEnd - entry.requestStart;
-      return ms > 0 && entry.encodedBodySize * 8 >= ms * minMbps * 1000;
+      // A small image can spend most of its request waiting for a cellular round trip.
+      // Bound that wait separately and keep excess latency in the rate calculation.
+      const wait = entry.responseStart - entry.requestStart;
+      const ms = Math.max(1, entry.responseEnd - entry.requestStart - Math.min(wait, 200));
+      return wait >= 0 && wait <= 350 && entry.encodedBodySize * 8 >= ms * minMbps * 1000;
     })
   );
 }
@@ -96,6 +100,7 @@ export async function load<N extends Name>(
   signal: AbortSignal,
   qa: boolean,
   canMount: () => boolean = () => true,
+  manual = false,
 ): Promise<Modules[N] | undefined> {
   signal.throwIfAborted();
   const ready = modules.get(name) as Modules[N] | undefined;
@@ -106,11 +111,11 @@ export async function load<N extends Name>(
   const cache = await assetCache();
   const saved = await readCached(url, cache, signal);
   signal.throwIfAborted();
-  if ((!saved && !canDownload(qa)) || !canMount()) return;
+  if ((!saved && !canDownload(qa, manual)) || !canMount()) return;
 
   const blob = saved ? await saved.blob() : await download(url, name === 'light' ? 2200 : 3000, signal);
   signal.throwIfAborted();
-  if (!saved && !canDownload(qa)) return;
+  if (!saved && !canDownload(qa, manual)) return;
   if (blob.size !== asset.bytes || !/(?:java|ecma)script/i.test(blob.type)) {
     if (saved) await cache?.delete(url).catch(() => {});
     return;

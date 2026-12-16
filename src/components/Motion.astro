@@ -1,3 +1,6 @@
+---
+import controller from '../motion/generated/controller.json';
+---
 <div class="switch" data-motion role="group" aria-label="Site motion">
   <button type="button" data-mode="lite" aria-pressed="true">
     Lite
@@ -8,6 +11,4 @@
   <span class="status" role="status" data-motion-status></span>
 </div>
 
-<script>
-  import '../motion/bootstrap';
-</script>
+<script is:inline type="module" set:html={controller.source}></script>

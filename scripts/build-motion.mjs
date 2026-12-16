@@ -50,3 +50,14 @@ async function bundle(name, limit) {
 
 const entries = await Promise.all([bundle('light', 70_000), bundle('scene', 250_000)]);
 await writeChanged(new URL('assets.json', generated), JSON.stringify(Object.fromEntries(entries), null, 2) + '\n');
+
+// Ship the small controller with the document so it cannot fail independently.
+const controller = await build({
+  absWorkingDir: fileURLToPath(root),
+  entryPoints: ['src/motion/bootstrap.ts'],
+  define: { 'import.meta.env.BASE_URL': JSON.stringify('/') },
+  bundle: true, format: 'esm', target: 'es2020', minify: true, write: false,
+});
+const source = controller.outputFiles[0].text;
+if (gzipSync(source).length > 5000) throw new Error('Motion controller exceeds 5 KB');
+await writeChanged(new URL('controller.json', generated), JSON.stringify({ source }));

@@ -12,7 +12,7 @@ import { startPreview } from './serve.mjs';
 import { installFrameClock, sampleScene, measureScroll, observeQuality } from './qa-motion.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const out = join(root, 'qa');
+const out = process.env.QA_OUTPUT || join(root, 'qa');
 const screenshots = join(out, 'screenshots');
 const axePath = createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const sizes = [
@@ -733,6 +733,27 @@ try {
       await page.waitForFunction((y) => Math.abs(scrollY - y) < 2, sample.scrollY);
       await waitLive(page);
       assert.equal(await page.locator(live).count(), 1);
+    }),
+  );
+  await check('Mobile auto upgrade at 40 Mbps and 100 ms with external startup scripts blocked', () =>
+    visit({ ...mobile, network: { ...fast, rttMs: 100 } }, async page => {
+      await page.route('**/_astro/**', route => route.abort());
+      await go(page);
+      await mode(page, 'full').waitFor();
+      await waitLive(page);
+    }),
+  );
+  await check('Manual Full works with missing resource timing samples', () =>
+    visit(mobile, async page => {
+      await page.addInitScript(() => {
+        const entries = performance.getEntriesByType.bind(performance);
+        performance.getEntriesByType = type => type === 'resource' ? [] : entries(type);
+      });
+      await go(page);
+      await delay(900);
+      await assertTier(page, 0);
+      await mode(page, 'full').tap();
+      await waitLive(page);
     }),
   );
   await check('Fast auto, remembered choice and cached weak return', () =>

@@ -13,6 +13,7 @@ function start(panel: HTMLElement, art: HTMLElement, canvas: HTMLCanvasElement) 
   const query = new URLSearchParams(location.search).get('tier');
   let override = query === '0' || query === '1' || query === '2' ? Number(query) : undefined;
   let lite = false;
+  let manual = false;
   try {
     lite = localStorage.getItem(preferenceKey) === 'lite';
   } catch {
@@ -69,7 +70,7 @@ function start(panel: HTMLElement, art: HTMLElement, canvas: HTMLCanvasElement) 
     const qa = override !== undefined;
     try {
       if (!stopLight) {
-        const light = await load('light', signal, qa);
+        const light = await load('light', signal, qa, undefined, manual);
         if (!light || signal.aborted) return;
         stopLight = light.mount(art);
         display();
@@ -78,7 +79,7 @@ function start(panel: HTMLElement, art: HTMLElement, canvas: HTMLCanvasElement) 
       const scene = await load('scene', signal, qa, () => {
         gl ??= canvas.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' });
         return !!gl && !gl.isContextLost();
-      });
+      }, manual);
       if (signal.aborted || !gl) return;
       if (gl.isContextLost()) return fallback(true);
       if (!scene) return;
@@ -97,6 +98,7 @@ function start(panel: HTMLElement, art: HTMLElement, canvas: HTMLCanvasElement) 
   for (const button of buttons)
     button.addEventListener('click', () => {
       lite = button.dataset.mode === 'lite';
+      manual = !lite;
       if (override !== undefined) {
         const url = new URL(location.href);
         url.searchParams.delete('tier');
