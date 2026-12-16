@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Diagram from '../components/Diagram.astro';
+import ButtonArrow from '../components/ButtonArrow.astro';
 import { getCollection } from 'astro:content';
 const [events, projects, team] = await Promise.all([
   getCollection('events'),
@@ -64,10 +65,10 @@ const chapters = [
       <p>Build, deploy and scale cloud and AI projects with fellow students at CBIT, Hyderabad.</p>
       <div class="actions">
         <a class="btn primary" href="/join/">
-          Join the group <span aria-hidden="true">↗</span>
+          Join the group <ButtonArrow diagonal />
         </a>
         <a class="btn secondary" href="/events/">
-          Explore events <span aria-hidden="true">→</span>
+          Explore events <ButtonArrow />
         </a>
       </div>
     </div>
@@ -104,7 +105,7 @@ const chapters = [
           <div class="lift">
             <a href={'/' + label.toLowerCase() + '/'} class={i === 4 ? 'card primary btn' : 'card'}>
               {action}
-              <span aria-hidden="true">→</span>
+              <ButtonArrow />
             </a>
           </div>
         </div>

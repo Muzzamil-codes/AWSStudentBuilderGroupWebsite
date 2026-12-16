@@ -119,7 +119,7 @@
   min-width: min(100%, 310px);
   justify-content: space-between;
 }
-.card:not(.btn) span {
+.card:not(.btn) .button-arrow {
   color: var(--orange);
 }
 .card:hover {

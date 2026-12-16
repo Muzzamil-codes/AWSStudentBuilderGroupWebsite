@@ -1,5 +1,6 @@
 ---
 import Motion from '../components/Motion.astro';
+import ButtonArrow from '../components/ButtonArrow.astro';
 import World from '../components/World.astro';
 import '../styles/site.css';
 import '../styles/home.css';
@@ -88,7 +89,7 @@ const socialAlt = 'AWS Student Builder Group at CBIT, Hyderabad';
         </details>
         <Motion />
         <a class="btn primary head-join" href="/join/" aria-current={currentFor('Join')}>
-          Join us <span aria-hidden="true">↗</span>
+          Join us <ButtonArrow diagonal />
         </a>
       </div>
     </header>

@@ -106,15 +106,15 @@ p {
   padding: 0 26px;
   border-radius: 32px;
 }
-.btn span,
-.card span {
-  font:
-    normal 1.3em Arial,
-    sans-serif;
+.button-arrow {
+  display: block;
+  width: 1em;
+  height: 1em;
+  flex: none;
   transition: translate 0.2s;
 }
-.btn:hover span,
-.card:hover span {
+.btn:hover .button-arrow,
+.card:hover .button-arrow {
   translate: 3px;
 }
 .primary {
