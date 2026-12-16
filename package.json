@@ -1,0 +1,33 @@
+{
+  "name": "cbit-student-builders",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "predev": "node scripts/build-motion.mjs",
+    "dev": "astro dev",
+    "precheck": "node scripts/build-motion.mjs",
+    "check": "astro check",
+    "prebuild": "node scripts/build-motion.mjs",
+    "build": "astro build",
+    "preview": "node scripts/serve.mjs",
+    "test": "node scripts/test-site.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.1",
+    "gsap": "3.15.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/three": "0.187.0",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "lighthouse": "13.8.0",
+    "playwright": "1.66.0",
+    "typescript": "5.9.3"
+  }
+}

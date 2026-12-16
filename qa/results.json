@@ -1,0 +1,1056 @@
+{
+  "started": "2026-12-16T16:16:26.735Z",
+  "slow": {
+    "kbps": 400,
+    "rttMs": 400,
+    "cpu": 4
+  },
+  "fast": {
+    "kbps": 40000,
+    "rttMs": 10,
+    "cpu": 1
+  },
+  "checks": [
+    {
+      "name": "Layout at 320 × 640",
+      "passed": true,
+      "durationMs": 1080
+    },
+    {
+      "name": "Layout at 360 × 800",
+      "passed": true,
+      "durationMs": 828
+    },
+    {
+      "name": "Layout at 390 × 844",
+      "passed": true,
+      "durationMs": 825
+    },
+    {
+      "name": "Layout at 768 × 1024",
+      "passed": true,
+      "durationMs": 901
+    },
+    {
+      "name": "Layout at 1440 × 900",
+      "passed": true,
+      "durationMs": 1045
+    },
+    {
+      "name": "Cold mobile timing",
+      "passed": true,
+      "durationMs": 2204
+    },
+    {
+      "name": "JavaScript disabled",
+      "passed": true,
+      "durationMs": 701
+    },
+    {
+      "name": "Forced tier 0 stays static",
+      "passed": true,
+      "durationMs": 1550
+    },
+    {
+      "name": "Forced tier 1 native scroll and content depth",
+      "passed": true,
+      "durationMs": 1836
+    },
+    {
+      "name": "Forced tier 2 native scroll and content depth",
+      "passed": true,
+      "durationMs": 2878
+    },
+    {
+      "name": "Live pixels through all stages and back at 360",
+      "passed": true,
+      "durationMs": 7534
+    },
+    {
+      "name": "Native scroll FPS at 360",
+      "passed": true,
+      "durationMs": 6246
+    },
+    {
+      "name": "Persistent canvas and navigation history at 360",
+      "passed": true,
+      "durationMs": 1272
+    },
+    {
+      "name": "Live pixels through all stages and back at 1440",
+      "passed": true,
+      "durationMs": 10904
+    },
+    {
+      "name": "Native scroll FPS at 1440",
+      "passed": true,
+      "durationMs": 5623
+    },
+    {
+      "name": "Persistent canvas and navigation history at 1440",
+      "passed": true,
+      "durationMs": 1497
+    },
+    {
+      "name": "Hero button and card respond to pointer position and reset",
+      "passed": true,
+      "durationMs": 1904
+    },
+    {
+      "name": "Resize live canvas, follow a chapter link and return",
+      "passed": true,
+      "durationMs": 1007
+    },
+    {
+      "name": "Fast auto, remembered choice and cached weak return",
+      "passed": true,
+      "durationMs": 1979
+    },
+    {
+      "name": "Context loss returns to tier 0 with working hero links",
+      "passed": true,
+      "durationMs": 577
+    },
+    {
+      "name": "Live scene respects changes to reduced motion and Save-Data",
+      "passed": true,
+      "durationMs": 511
+    },
+    {
+      "name": "Slow second transfer vetoes further upgrades",
+      "passed": true,
+      "durationMs": 1827
+    },
+    {
+      "name": "Slow network hint",
+      "passed": true,
+      "durationMs": 3300
+    },
+    {
+      "name": "High latency hint",
+      "passed": true,
+      "durationMs": 1673
+    },
+    {
+      "name": "Low downlink hint",
+      "passed": true,
+      "durationMs": 1672
+    },
+    {
+      "name": "Measured slow link without hints",
+      "passed": true,
+      "durationMs": 3326
+    },
+    {
+      "name": "Measured slow link despite fast hints",
+      "passed": true,
+      "durationMs": 3327
+    },
+    {
+      "name": "Reduced motion",
+      "passed": true,
+      "durationMs": 1661
+    },
+    {
+      "name": "Save data",
+      "passed": true,
+      "durationMs": 1656
+    },
+    {
+      "name": "Limited memory and CPU",
+      "passed": true,
+      "durationMs": 1661
+    },
+    {
+      "name": "Intermediate device",
+      "passed": true,
+      "durationMs": 1764
+    },
+    {
+      "name": "WebGL unavailable",
+      "passed": true,
+      "durationMs": 1761
+    },
+    {
+      "name": "Interrupted light transfer",
+      "passed": true,
+      "durationMs": 2738
+    },
+    {
+      "name": "Deadline aborts a stalled light body",
+      "passed": true,
+      "durationMs": 2733
+    },
+    {
+      "name": "Interrupted scene transfer",
+      "passed": true,
+      "durationMs": 3641
+    },
+    {
+      "name": "Deadline aborts a stalled scene body",
+      "passed": true,
+      "durationMs": 3653
+    },
+    {
+      "name": "Sustained slow frames step down quality 0 → 1 → 2 → tier 1",
+      "passed": true,
+      "durationMs": 1826
+    },
+    {
+      "name": "Payload sizes and model files",
+      "passed": true,
+      "durationMs": 56
+    },
+    {
+      "name": "Accessibility",
+      "passed": true,
+      "durationMs": 1915
+    },
+    {
+      "name": "Lighthouse mobile",
+      "passed": true,
+      "durationMs": 6921
+    },
+    {
+      "name": "Transfer, loading and interaction budgets",
+      "passed": true,
+      "durationMs": 0
+    }
+  ],
+  "measurements": {
+    "criticalHtmlCss": {
+      "measured": 8301,
+      "limit": 30000,
+      "unit": "compressed bytes",
+      "exclusive": false,
+      "passed": true
+    },
+    "tier0": {
+      "measured": 42551,
+      "limit": 100000,
+      "unit": "compressed bytes",
+      "exclusive": false,
+      "passed": true
+    },
+    "lcp": {
+      "measured": 1324,
+      "limit": 2500,
+      "unit": "ms",
+      "exclusive": false,
+      "passed": true
+    },
+    "cls": {
+      "measured": 0,
+      "limit": 0.05,
+      "unit": "score",
+      "exclusive": true,
+      "passed": true
+    },
+    "labInteractionUpperBound": {
+      "measured": 40,
+      "limit": 200,
+      "unit": "ms",
+      "exclusive": true,
+      "passed": true
+    },
+    "requiredJavascript": {
+      "measured": 0,
+      "limit": 5000,
+      "unit": "bytes",
+      "exclusive": false,
+      "passed": true
+    },
+    "light": {
+      "measured": 47946,
+      "limit": 70000,
+      "unit": "compressed bytes",
+      "exclusive": false,
+      "passed": true
+    },
+    "scene": {
+      "measured": 136439,
+      "limit": 250000,
+      "unit": "compressed bytes",
+      "exclusive": false,
+      "passed": true
+    }
+  },
+  "scenes": {
+    "360": [
+      {
+        "stage": 0,
+        "scrollY": 0,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 85,
+        "width": 360,
+        "height": 800,
+        "quality": "0",
+        "differences": [],
+        "idleDifference": {
+          "changed": 1696,
+          "mean": 0.8787027994791666
+        }
+      },
+      {
+        "stage": 1,
+        "scrollY": 798,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 360,
+        "height": 800,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 3874,
+            "mean": 5.9747314453125
+          }
+        ]
+      },
+      {
+        "stage": 2,
+        "scrollY": 1662,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 360,
+        "height": 800,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 4183,
+            "mean": 7.271402994791667
+          },
+          {
+            "changed": 4846,
+            "mean": 10.013712565104166
+          }
+        ]
+      },
+      {
+        "stage": 3,
+        "scrollY": 2526,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 360,
+        "height": 800,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 3658,
+            "mean": 5.973958333333333
+          },
+          {
+            "changed": 4271,
+            "mean": 8.8197021484375
+          },
+          {
+            "changed": 4714,
+            "mean": 10.128824869791666
+          }
+        ]
+      },
+      {
+        "stage": 4,
+        "scrollY": 3390,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 360,
+        "height": 800,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 2906,
+            "mean": 5.3004150390625
+          },
+          {
+            "changed": 3699,
+            "mean": 8.262532552083334
+          },
+          {
+            "changed": 4140,
+            "mean": 9.9017333984375
+          },
+          {
+            "changed": 3495,
+            "mean": 8.502970377604166
+          }
+        ]
+      },
+      {
+        "stage": 5,
+        "scrollY": 4254,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 360,
+        "height": 800,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 4578,
+            "mean": 6.953898111979167
+          },
+          {
+            "changed": 5102,
+            "mean": 9.538167317708334
+          },
+          {
+            "changed": 5534,
+            "mean": 11.303426106770834
+          },
+          {
+            "changed": 4737,
+            "mean": 8.7335205078125
+          },
+          {
+            "changed": 4495,
+            "mean": 9.2548828125
+          }
+        ]
+      },
+      {
+        "stage": 0,
+        "scrollY": 0,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 89,
+        "width": 360,
+        "height": 800,
+        "quality": "0",
+        "returnDifference": {
+          "changed": 1915,
+          "mean": 1.0088704427083333
+        }
+      },
+      {
+        "stage": "0%",
+        "scrollY": 0,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 92,
+        "width": 360,
+        "height": 800,
+        "quality": "0",
+        "differences": []
+      },
+      {
+        "stage": "25%",
+        "scrollY": 1196,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 360,
+        "height": 800,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 5020,
+            "mean": 9.0316162109375
+          }
+        ]
+      },
+      {
+        "stage": "50%",
+        "scrollY": 2393,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 360,
+        "height": 800,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 4472,
+            "mean": 7.081624348958333
+          },
+          {
+            "changed": 5583,
+            "mean": 11.3690185546875
+          }
+        ]
+      },
+      {
+        "stage": "75%",
+        "scrollY": 3589,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 360,
+        "height": 800,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 3878,
+            "mean": 6.667236328125
+          },
+          {
+            "changed": 5279,
+            "mean": 11.251424153645834
+          },
+          {
+            "changed": 4731,
+            "mean": 9.828694661458334
+          }
+        ]
+      },
+      {
+        "stage": "100%",
+        "scrollY": 4785,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 360,
+        "height": 800,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 4623,
+            "mean": 6.837076822916667
+          },
+          {
+            "changed": 5647,
+            "mean": 10.5662841796875
+          },
+          {
+            "changed": 5204,
+            "mean": 9.098958333333334
+          },
+          {
+            "changed": 4957,
+            "mean": 9.693766276041666
+          }
+        ]
+      }
+    ],
+    "1440": [
+      {
+        "stage": 0,
+        "scrollY": 0,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 65,
+        "width": 1193,
+        "height": 745,
+        "quality": "0",
+        "differences": [],
+        "idleDifference": {
+          "changed": 995,
+          "mean": 0.4326985677083333
+        }
+      },
+      {
+        "stage": 1,
+        "scrollY": 896,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 1193,
+        "height": 745,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 2200,
+            "mean": 2.57080078125
+          }
+        ]
+      },
+      {
+        "stage": 2,
+        "scrollY": 1868,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 252,
+        "width": 1193,
+        "height": 745,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 2665,
+            "mean": 3.5155843098958335
+          },
+          {
+            "changed": 3536,
+            "mean": 5.5037841796875
+          }
+        ]
+      },
+      {
+        "stage": 3,
+        "scrollY": 2840,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 238,
+        "width": 1193,
+        "height": 745,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 2034,
+            "mean": 2.4393717447916665
+          },
+          {
+            "changed": 2591,
+            "mean": 3.9628092447916665
+          },
+          {
+            "changed": 3306,
+            "mean": 5.358601888020833
+          }
+        ]
+      },
+      {
+        "stage": 4,
+        "scrollY": 3812,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 1193,
+        "height": 745,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 1737,
+            "mean": 2.2650960286458335
+          },
+          {
+            "changed": 2607,
+            "mean": 4.269571940104167
+          },
+          {
+            "changed": 2698,
+            "mean": 4.849283854166667
+          },
+          {
+            "changed": 2353,
+            "mean": 4.0946044921875
+          }
+        ]
+      },
+      {
+        "stage": 5,
+        "scrollY": 4784,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 1193,
+        "height": 745,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 2486,
+            "mean": 2.8548583984375
+          },
+          {
+            "changed": 3005,
+            "mean": 4.289835611979167
+          },
+          {
+            "changed": 3833,
+            "mean": 5.8046875
+          },
+          {
+            "changed": 2715,
+            "mean": 3.8790283203125
+          },
+          {
+            "changed": 2895,
+            "mean": 4.55908203125
+          }
+        ]
+      },
+      {
+        "stage": 0,
+        "scrollY": 0,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 59,
+        "width": 1193,
+        "height": 745,
+        "quality": "0",
+        "returnDifference": {
+          "changed": 1095,
+          "mean": 0.4922688802083333
+        }
+      },
+      {
+        "stage": "0%",
+        "scrollY": 0,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 58,
+        "width": 1193,
+        "height": 745,
+        "quality": "0",
+        "differences": []
+      },
+      {
+        "stage": "25%",
+        "scrollY": 1293,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 244,
+        "width": 1193,
+        "height": 745,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 3238,
+            "mean": 4.005818684895833
+          }
+        ]
+      },
+      {
+        "stage": "50%",
+        "scrollY": 2586,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 228,
+        "width": 1193,
+        "height": 745,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 2934,
+            "mean": 3.5350748697916665
+          },
+          {
+            "changed": 4024,
+            "mean": 5.897420247395833
+          }
+        ]
+      },
+      {
+        "stage": "75%",
+        "scrollY": 3879,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 1193,
+        "height": 745,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 1761,
+            "mean": 2.1861572265625
+          },
+          {
+            "changed": 3424,
+            "mean": 5.359293619791667
+          },
+          {
+            "changed": 3288,
+            "mean": 5.133585611979167
+          }
+        ]
+      },
+      {
+        "stage": "100%",
+        "scrollY": 5172,
+        "fixed": true,
+        "coversViewport": true,
+        "visible": true,
+        "min": 0,
+        "max": 255,
+        "width": 1193,
+        "height": 745,
+        "quality": "0",
+        "differences": [
+          {
+            "changed": 2541,
+            "mean": 2.9226888020833335
+          },
+          {
+            "changed": 3952,
+            "mean": 5.588907877604167
+          },
+          {
+            "changed": 3455,
+            "mean": 4.749267578125
+          },
+          {
+            "changed": 2956,
+            "mean": 4.542277018229167
+          }
+        ]
+      }
+    ]
+  },
+  "fps": {
+    "360": {
+      "fps": 57.473558172021555,
+      "frames": 288,
+      "elapsedMs": 5011,
+      "levels": [
+        "0"
+      ],
+      "tier": "2",
+      "live": true,
+      "scrollY": 4288,
+      "targetY": 4288,
+      "p95FrameMs": 22.59999999962747,
+      "worstFrameMs": 65.29999999981374,
+      "over33ms": 1,
+      "over50ms": 1,
+      "belowFps": [
+        60
+      ],
+      "profile": {
+        "cpu": 4,
+        "dpr": 2
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "1440": {
+      "fps": 52.59263703081373,
+      "frames": 263,
+      "elapsedMs": 5000.700000000186,
+      "levels": [
+        "0"
+      ],
+      "tier": "2",
+      "live": true,
+      "scrollY": 4824,
+      "targetY": 4824,
+      "p95FrameMs": 45.60000000009313,
+      "worstFrameMs": 57.1999999997206,
+      "over33ms": 19,
+      "over50ms": 5,
+      "belowFps": [
+        60
+      ],
+      "profile": {
+        "cpu": 1,
+        "dpr": 1
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    }
+  },
+  "screenshots": [
+    "screenshots/home-320x640.png",
+    "screenshots/home-360x800.png",
+    "screenshots/home-390x844.png",
+    "screenshots/home-768x1024.png",
+    "screenshots/home-1440x900.png",
+    "screenshots/home-no-js.png",
+    "screenshots/lite-1.png",
+    "screenshots/lite-2.png",
+    "screenshots/lite-3.png",
+    "screenshots/depth-tier-1.png",
+    "screenshots/depth-tier-2.png",
+    "screenshots/scene-360-0.png",
+    "screenshots/scene-360-1.png",
+    "screenshots/scene-360-2.png",
+    "screenshots/scene-360-3.png",
+    "screenshots/scene-360-4.png",
+    "screenshots/scene-360-5.png",
+    "screenshots/scene-1440-0.png",
+    "screenshots/scene-1440-1.png",
+    "screenshots/scene-1440-2.png",
+    "screenshots/scene-1440-3.png",
+    "screenshots/scene-1440-4.png",
+    "screenshots/scene-1440-5.png",
+    "screenshots/home-full.png",
+    "screenshots/context-loss.png",
+    "screenshots/slow-frame-fallback.png"
+  ],
+  "diagnostics": [
+    {
+      "asset": "light",
+      "stalled": false,
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "asset": "light",
+      "stalled": true,
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "asset": "scene",
+      "stalled": false,
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    },
+    {
+      "asset": "scene",
+      "stalled": true,
+      "failure": {
+        "errorText": "net::ERR_ABORTED"
+      }
+    }
+  ],
+  "vitals": {
+    "lcp": 1324,
+    "events": [
+      {
+        "name": "click",
+        "id": 583,
+        "duration": 40
+      },
+      {
+        "name": "pointerdown",
+        "id": 590,
+        "duration": 16
+      },
+      {
+        "name": "pointerup",
+        "id": 590,
+        "duration": 16
+      },
+      {
+        "name": "click",
+        "id": 590,
+        "duration": 32
+      }
+    ],
+    "shifts": [],
+    "first": [
+      {
+        "name": "pointerdown",
+        "id": 583,
+        "duration": 8
+      }
+    ],
+    "entries": [
+      {
+        "path": "/",
+        "type": "navigation",
+        "bytes": 8301,
+        "transfer": 8601
+      },
+      {
+        "path": "/dawn-phone.webp",
+        "type": "link",
+        "bytes": 12100,
+        "transfer": 12400
+      },
+      {
+        "path": "/_astro/Motion.astro_astro_type_script_index_0_lang.BkS8wIB0.js",
+        "type": "script",
+        "bytes": 1966,
+        "transfer": 2266
+      },
+      {
+        "path": "/inter-latin.woff2",
+        "type": "css",
+        "bytes": 20184,
+        "transfer": 20484
+      }
+    ],
+    "maxObservedInteractionMs": 40,
+    "interactions": "Open and close native mobile navigation"
+  },
+  "quality": [
+    {
+      "tier": "0",
+      "live": false,
+      "width": 300,
+      "height": 150
+    },
+    {
+      "tier": "1",
+      "live": false,
+      "width": 300,
+      "height": 150
+    },
+    {
+      "tier": "2",
+      "live": false,
+      "quality": "0",
+      "width": 429,
+      "height": 928
+    },
+    {
+      "tier": "2",
+      "live": true,
+      "quality": "0",
+      "width": 429,
+      "height": 928
+    },
+    {
+      "tier": "2",
+      "live": true,
+      "quality": "1",
+      "width": 291,
+      "height": 631
+    },
+    {
+      "tier": "2",
+      "live": true,
+      "quality": "2",
+      "width": 291,
+      "height": 631
+    },
+    {
+      "tier": "1",
+      "live": false,
+      "width": 291,
+      "height": 631
+    }
+  ],
+  "points": {
+    "0": 7200,
+    "1": 7200,
+    "2": 3600
+  },
+  "lighthouse": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+  }
+}

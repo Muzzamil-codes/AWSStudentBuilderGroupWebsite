@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/interior.css';
+
+const description = 'A student community at CBIT in Gandipet for learning how cloud systems work by building them together.';
+---
+<Layout title="About" description={description}>
+  <div class="frame interior">
+    <header class="interior-intro">
+      <h1>About the club</h1>
+      <p>{description}</p>
+    </header>
+    <section class="interior-section">
+      <h2>Inside the lab</h2>
+      <div class="interior-prose">
+        <h3>From diagram to deployment</h3>
+        <p>The AWS Student Builder Group brings hands-on cloud computing and AI to Chaitanya Bharatiya Institute of Technology in Gandipet, Hyderabad. The AWS student program was formerly called AWS Cloud Clubs.</p>
+        <p>Where does a request go after you press enter? Sketch its path from a browser to a server, then put the pieces together on AWS. A small working system gives everyone something to test, break and explain.</p>
+        <a href="/events/">Explore club events <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section class="interior-section">
+      <h2>Building together</h2>
+      <div class="interior-prose">
+        <h3>Bring a question to the table</h3>
+        <p>A first sketch, a stubborn bug or a demo that finally works can all start a conversation. Share what you tried so the next builder has somewhere to begin.</p>
+        <a href="/join/">Get involved <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+  </div>
+</Layout>

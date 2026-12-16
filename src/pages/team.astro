@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import '../styles/interior.css';
+
+const description = 'The people behind the club’s workshops, projects and community.';
+const team = (await getCollection('team')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+---
+<Layout title="Team" description={description}>
+  <div class="frame interior">
+    <header class="interior-intro">
+      <h1>Team</h1>
+      <p>{description}</p>
+    </header>
+    <section class="interior-section">
+      <h2>Club directory</h2>
+      {team.length ? (
+        <ul class="interior-list">
+          {team.map(({ data }) => (
+            <li>
+              {data.photo && <Image class="interior-portrait" src={data.photo} width={80} height={80} densities={[1, 2]} fit="cover" alt="" />}
+              <h3>{data.name}</h3>
+              <p class="interior-meta">{data.role}</p>
+              {data.bio && <p>{data.bio}</p>}
+              {data.url && <a href={data.url} aria-label={`View profile for ${data.name}`}>View profile <span aria-hidden="true">→</span></a>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="interior-empty">
+          <h3>The directory is coming together.</h3>
+          <p>Club members and their roles will appear here.</p>
+          <a href="/about/">About the club <span aria-hidden="true">→</span></a>
+        </div>
+      )}
+    </section>
+  </div>
+</Layout>

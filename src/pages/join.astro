@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { communityContacts } from '../data/club';
+import '../styles/interior.css';
+
+const description = 'Find a way into the CBIT cloud community, whether you’re opening your first lab or bringing a project to share.';
+---
+<Layout title="Join" description={description}>
+  <div class="frame interior">
+    <header class="interior-intro">
+      <h1>Join the club</h1>
+      <p>{description}</p>
+    </header>
+    <section class="interior-section">
+      <h2>Community contacts</h2>
+      {communityContacts.length ? (
+        <ul class="interior-contacts">
+          {communityContacts.map(({ label, href }) => (
+            <li><a href={href}>{label} <span aria-hidden="true">↗</span></a></li>
+          ))}
+        </ul>
+      ) : (
+        <div class="interior-empty">
+          <h3>Looking for the next meetup?</h3>
+          <p>Community links haven’t been published yet. Check the club calendar for announced sessions and registration details.</p>
+          <a href="/events/">View events <span aria-hidden="true">→</span></a>
+        </div>
+      )}
+    </section>
+  </div>
+</Layout>

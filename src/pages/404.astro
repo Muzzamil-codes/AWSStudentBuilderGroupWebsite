@@ -1,0 +1,16 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/interior.css';
+---
+<Layout title="Page not found" description="Return to the club homepage or explore upcoming events.">
+  <div class="frame interior interior-error">
+    <header class="interior-intro">
+      <h1><span class="interior-status">404</span>Page not found</h1>
+      <p>The address may have changed, or the link may be incomplete.</p>
+    </header>
+    <nav class="interior-recovery" aria-label="Page recovery">
+      <a href="/">Back to home <span aria-hidden="true">→</span></a>
+      <a href="/events/">Explore events <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</Layout>

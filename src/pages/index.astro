@@ -1,0 +1,115 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Diagram from '../components/Diagram.astro';
+import { getCollection } from 'astro:content';
+const [events, projects, team] = await Promise.all([
+  getCollection('events'),
+  getCollection('projects'),
+  getCollection('team'),
+]);
+const chapters = [
+  [
+    'About',
+    'From campus to cloud.',
+    'Trace a request from your browser to an AWS service. In our architecture labs, you’ll map the path, build it and test what happens when one piece fails.',
+    'About the group',
+  ],
+  [
+    'Events',
+    'Build nights and workshops.',
+    'Pair up at CBIT for hands-on cloud and AI sessions. ' +
+      (events.length
+        ? 'Find dates and venues on the club calendar.'
+        : 'The next session hasn’t been announced yet.'),
+    'Explore events',
+  ],
+  [
+    'Projects',
+    'From first commit to deployment.',
+    projects.length
+      ? 'Explore what CBIT students are building with cloud infrastructure and AI.'
+      : 'Have a prototype on your laptop? Bring it to a build night and work out how to run it on AWS. Student projects will appear here as they’re published.',
+    'View projects',
+  ],
+  [
+    'Team',
+    'The people behind the builds.',
+    'Students organize workshops, run labs and help each other debug deployments.' +
+      (team.length ? '' : ' The team directory is coming soon.'),
+    'Meet the team',
+  ],
+  [
+    'Join',
+    'Build with us.',
+    'Bring your laptop and a question. Whether you’re opening your first terminal or scaling a project, there’s room for you at the table.',
+    'Join the group',
+  ],
+];
+---
+
+<Layout
+  title="Home"
+  description="Build cloud and AI projects with the AWS Student Builder Group at Chaitanya Bharatiya Institute of Technology in Gandipet, Hyderabad."
+>
+  <section class="hero frame" data-stage="0" aria-labelledby="intro">
+    <div class="copy">
+      <div class="eyebrow">
+        <i></i> CBIT <span>/</span> Hyderabad
+      </div>
+      <h1 id="intro">
+        AWS Student
+        <br />
+        Builder Group<span>.</span>
+      </h1>
+      <p>Build, deploy and scale cloud and AI projects with fellow students at CBIT, Hyderabad.</p>
+      <div class="actions">
+        <a class="btn primary" href="/join/">
+          Join the group <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn secondary" href="/events/">
+          Explore events <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="footline">
+      <a href="#about" class="scroll">
+        <span aria-hidden="true">↓</span> Scroll to explore
+      </a>
+      <div class="location">
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          aria-hidden="true"
+        >
+          <path d="M20 10Q20 15 12 22Q4 15 4 10A8 8 0 0 1 20 10Z" />
+          <circle cx="12" cy="10" r="2.7" />
+        </svg>{' '}
+        Gandipet, Hyderabad
+      </div>
+    </div>
+  </section>
+  {chapters.map(([label, title, body, action], i) => (
+    <section class="chapter frame" data-stage={i + 1} id={label.toLowerCase()} aria-labelledby={'ch' + i}>
+      <div class="spread">
+        <div class="copy">
+          <div class="eyebrow">
+            <span>0{i + 1}</span> {label}
+          </div>
+          <h2 id={'ch' + i}>{title}</h2>
+          <p>{body}</p>
+          <div class="lift">
+            <a href={'/' + label.toLowerCase() + '/'} class={i === 4 ? 'card primary btn' : 'card'}>
+              {action}
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <Diagram stage={i + 1} />
+      </div>
+    </section>
+  ))}
+</Layout>

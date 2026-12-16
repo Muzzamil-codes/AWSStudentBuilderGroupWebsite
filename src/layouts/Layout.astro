@@ -1,0 +1,126 @@
+---
+import Motion from '../components/Motion.astro';
+import World from '../components/World.astro';
+import '../styles/site.css';
+import '../styles/home.css';
+import '../styles/interior.css';
+import '../styles/chrome.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const links = ['Home', 'About', 'Events', 'Projects', 'Team'];
+const hrefFor = (label: string) => (label === 'Home' ? '/' : '/' + label.toLowerCase() + '/');
+const current = Astro.url.pathname.replace(/\/$/, '');
+const currentFor = (label: string) => (current === hrefFor(label).replace(/\/$/, '') ? 'page' : undefined);
+const name = 'AWS Student Builder Group';
+const pageTitle = title + ' · ' + name + ' at CBIT';
+const socialAlt = 'AWS Student Builder Group at CBIT, Hyderabad';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#04060a" />
+    <link rel="preload" href="/dawn.webp" as="image" media="(width > 760px)" />
+    <link rel="preload" href="/dawn-phone.webp" as="image" media="(width <= 760px)" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL('/social.png', Astro.site)} />
+    <meta property="og:image:alt" content={socialAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image:alt" content={socialAlt} />
+  </head>
+  <body>
+    <World />
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="site-head">
+      <div class="head-inner">
+        <a class="brand" href="/">
+          <b>AWS</b>
+          <span>
+            Student
+            <br />
+            Builder Group
+          </span>
+        </a>
+        <nav class="desktop-links" aria-label="Main">
+          {links.map((label) => (
+            <a href={hrefFor(label)} aria-current={currentFor(label)}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <details class="mobile-menu">
+          <summary aria-label="Explore navigation menu">
+            <span>Explore</span>
+            <i aria-hidden="true"></i>
+          </summary>
+          <nav aria-label="Explore the group">
+            {['Club', 'Get involved'].map((title, i) => (
+              <div>
+                <strong>{title}</strong>
+                {(i ? ['Events', 'Projects', 'Join'] : ['Home', 'About', 'Team']).map((label) => (
+                  <a href={hrefFor(label)} aria-current={currentFor(label)}>
+                    {label}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                ))}
+              </div>
+            ))}
+            <p>
+              Chaitanya Bharatiya Institute of Technology
+              <br />
+              Gandipet, Hyderabad
+            </p>
+          </nav>
+        </details>
+        <Motion />
+        <a class="btn primary head-join" href="/join/" aria-current={currentFor('Join')}>
+          Join us <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+    <main id="main" data-page={current} tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <div class="frame">
+        <div class="directory">
+          <a class="brand" href="/">
+            <b>AWS</b>
+            <span>
+              Student
+              <br />
+              Builder Group
+            </span>
+          </a>
+          <div>
+            <strong>Community</strong>
+            <a href="/about/">About us</a>
+            <a href="/team/">Meet the team</a>
+            <a href="/join/">Join the group</a>
+          </div>
+          <div>
+            <strong>Build with us</strong>
+            <a href="/events/">Events</a>
+            <a href="/projects/">Projects</a>
+          </div>
+          <a href="#main">Back to top ↑</a>
+        </div>
+        <p>A student-led community. This is not an official AWS website.</p>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+---
+interface Props {
+  stage: number;
+}
+const { stage } = Astro.props;
+const seq = (n: number) => Array.from({ length: n }, (_, i) => i);
+const nodes = [
+  [52, 215],
+  [101, 82],
+  [146, 173],
+  [213, 49],
+  [236, 241],
+  [333, 148],
+  [362, 264],
+  [153, 299],
+];
+---
+
+<svg
+  class="diagram"
+  viewBox="0 0 420 360"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.2"
+  aria-hidden="true"
+>
+  {stage === 1 && (
+    <g transform="rotate(24 210 180)">
+      {seq(12).map((i) => (
+        <ellipse cx="210" cy="180" rx={148 * Math.cos(i * 0.13)} ry="148" />
+      ))}
+      {seq(15).map((i) => (
+        <path
+          d={`M${210 - 148 * Math.sin(i * 0.21)} ${180 - 148 * Math.cos(i * 0.21)}q${148 * Math.sin(i * 0.21)} ${70 * Math.sin(i * 0.21)} ${296 * Math.sin(i * 0.21)} 0`}
+        />
+      ))}
+      <path stroke="#ff9424" d="M73 207Q100 -31 292 135T348 158M73 207Q249 28 261 254" />
+    </g>
+  )}
+  {stage === 2 && (
+    <g>
+      {seq(12).map((i) => (
+        <rect
+          x={210 - 200 * 0.8 ** i}
+          y={180 - 169 * 0.8 ** i}
+          width={400 * 0.8 ** i}
+          height={338 * 0.8 ** i}
+          rx="12"
+          transform={`rotate(${i * 4} 210 180)`}
+          stroke={i % 3 === 0 ? '#ff9820' : 'currentColor'}
+        />
+      ))}
+    </g>
+  )}
+  {stage === 3 &&
+    seq(3).map((i) => (
+      <g transform={`translate(0 ${150 - i * 65})`}>
+        <path fill="#0e192a" d="M57 103l153 -74 153 74v32l-153 74-153-74Z" />
+        <path stroke="#ff9424" d="M57 103l153 74 153-74M210 177v32" />
+      </g>
+    ))}
+  {stage === 4 &&
+    nodes.map(([x, y], i) => (
+      <g>
+        {nodes
+          .slice(i + 1)
+          .map(([u, v]) => Math.hypot(x - u, y - v) < 201 && <path d={`M${x} ${y}L${u} ${v}`} />)}
+        <circle cx={x} cy={y} r="6" fill="#ff9519" stroke="none" />
+      </g>
+    ))}
+  {stage === 5 &&
+    seq(24).map((i) => (
+      <ellipse
+        cx="210"
+        cy="180"
+        rx="55"
+        ry="150"
+        transform={`rotate(${i * 7.5} 210 180)`}
+        stroke={i % 4 === 0 ? '#ff9820' : 'currentColor'}
+      />
+    ))}
+</svg>

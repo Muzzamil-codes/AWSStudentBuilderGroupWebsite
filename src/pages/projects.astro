@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import '../styles/interior.css';
+
+const description = 'Cloud experiments and working systems built by students at CBIT.';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+<Layout title="Projects" description={description}>
+  <div class="frame interior">
+    <header class="interior-intro">
+      <h1>Projects</h1>
+      <p>{description}</p>
+    </header>
+    <section class="interior-section">
+      <h2>Project index</h2>
+      {projects.length ? (
+        <ul class="interior-list project-list">
+          {projects.map(({ data }) => (
+            <li>
+              <h3>{data.title}</h3>
+              <p>{data.description}</p>
+              {data.tags.length > 0 && <p class="interior-meta">{data.tags.join(' / ')}</p>}
+              {data.url && <a href={data.url} aria-label={`View project: ${data.title}`}>View project <span aria-hidden="true">→</span></a>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="interior-empty">
+          <h3>No projects published yet.</h3>
+          <p>Have an idea for a cloud build? Bring it to the club.</p>
+          <a href="/join/">Get involved <span aria-hidden="true">→</span></a>
+        </div>
+      )}
+    </section>
+  </div>
+</Layout>

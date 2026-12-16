@@ -1,0 +1,73 @@
+---
+const hubs = [
+  [875, 474],
+  [678, 545],
+  [1120, 345],
+  [978, 405],
+  [786, 629],
+  [1245, 516],
+  [1050, 594],
+  [543, 654],
+];
+const links = [
+  [0, 1, 150],
+  [0, 2, 196],
+  [0, 3, 84],
+  [0, 4, 67],
+  [0, 5, 125],
+  [1, 4, 80],
+  [1, 7, 96],
+  [3, 2, 81],
+  [4, 6, 95],
+  [2, 5, 80],
+  [0, 7, 146],
+  [3, 6, 60],
+];
+let seed = 1029;
+function random() {
+  return (seed = (seed * 16807) % 2147483647) / 2147483647;
+}
+const stars = Array.from(
+  { length: 380 },
+  () => `M${Math.floor(random() * 1200)} ${Math.floor(random() * 725)}h.1`,
+).join('');
+---
+
+<div class="world" data-art aria-hidden="true">
+  <div class="vista">
+    <div class="earth">
+      <svg viewBox="0 0 1200 725" preserveAspectRatio="none" fill="none">
+        <defs>
+          <radialGradient id="flare">
+            <stop stop-color="#fff" />
+            <stop offset=".1" stop-color="#fff8cd" />
+            <stop offset=".23" stop-color="#ff9a24" stop-opacity=".86" />
+            <stop offset="1" stop-color="#ff5400" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="wire" x2="90%" y2="50%">
+            <stop stop-color="#ff7314" stop-opacity=".35" />
+            <stop offset=".5" stop-color="#ffb05a" />
+            <stop offset="1" stop-color="#ff6900" stop-opacity=".45" />
+          </linearGradient>
+        </defs>
+        <path d={stars} stroke="#cfe4ff" stroke-opacity=".56" stroke-linecap="round" />
+        {links.map(([a, b, h], i) => {
+          const [x, y] = hubs[a],
+            [u, v] = hubs[b];
+          const d = `M${x} ${y} Q${(x + u) / 2} ${Math.min(y, v) - h} ${u} ${v}`;
+          return (
+            <path class="packet" d={d} stroke="url(#wire)" stroke-width={i < 3 ? 1 : 0.6} opacity={i < 6 ? 0.94 : 0.66} />
+          );
+        })}
+        {hubs.map(([cx, cy], i) => (
+          <g>
+            <circle cx={cx} cy={cy} r={i ? 15 : 32} fill="url(#flare)" />
+            <circle cx={cx} cy={cy} r={i ? 2 : 4} fill="#fffcdb" />
+          </g>
+        ))}
+        <ellipse cx="875" cy="474" rx="25" ry="10" transform="rotate(-18 875 474)" stroke="#ff962c" />
+      </svg>
+    </div>
+  </div>
+  <canvas></canvas>
+</div>

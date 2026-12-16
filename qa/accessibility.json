@@ -1,0 +1,11 @@
+{
+  "routes": [
+    "/",
+    "/about/",
+    "/events/",
+    "/projects/",
+    "/team/",
+    "/join/"
+  ],
+  "violations": []
+}

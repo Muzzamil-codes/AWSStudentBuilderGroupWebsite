@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import '../styles/interior.css';
+
+const description = 'Workshops, build sessions and student demos at CBIT.';
+const events = (await getCollection('events')).sort((a, b) =>
+  b.data.date.localeCompare(a.data.date) || a.data.title.localeCompare(b.data.title)
+);
+const dateFormat = new Intl.DateTimeFormat('en-IN', {
+  day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+});
+---
+<Layout title="Events" description={description}>
+  <div class="frame interior">
+    <header class="interior-intro">
+      <h1>Events</h1>
+      <p>{description}</p>
+    </header>
+    <section class="interior-section">
+      <h2>Club calendar</h2>
+      {events.length ? (
+        <ul class="interior-list">
+          {events.map(({ data }) => (
+            <li>
+              <time class="interior-meta" datetime={data.date}>{dateFormat.format(new Date(data.date))}</time>
+              <h3>{data.title}</h3>
+              <p>{data.description}</p>
+              {data.location && <p class="interior-meta">{data.location}</p>}
+              {data.url && <a href={data.url} aria-label={`Event details for ${data.title}`}>Event details <span aria-hidden="true">→</span></a>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="interior-empty">
+          <h3>No events announced yet.</h3>
+          <p>The next session’s date, location and details will appear here.</p>
+          <a href="/join/">Find the community <span aria-hidden="true">→</span></a>
+        </div>
+      )}
+    </section>
+  </div>
+</Layout>
