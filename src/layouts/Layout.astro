@@ -26,13 +26,14 @@ const socialAlt = 'AWS Student Builder Group at CBIT, Hyderabad';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="apple-touch-icon" href="/brand/touch-icon.png" />
     <meta name="theme-color" content="#04060a" />
     <link rel="preload" href="/dawn.webp" as="image" media="(width > 760px)" />
     <link rel="preload" href="/dawn-phone.webp" as="image" media="(width <= 760px)" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/brand/favicon.png" type="image/png" sizes="48x48" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
@@ -49,9 +50,9 @@ const socialAlt = 'AWS Student Builder Group at CBIT, Hyderabad';
     <header class="site-head">
       <div class="head-inner">
         <a class="brand" href="/">
-          <b>AWS</b>
+          <img src="/brand/favicon.png" width="32" height="32" alt="" />
           <span>
-            Student
+            AWS Student
             <br />
             Builder Group
           </span>
@@ -100,9 +101,9 @@ const socialAlt = 'AWS Student Builder Group at CBIT, Hyderabad';
       <div class="frame">
         <div class="directory">
           <a class="brand" href="/">
-            <b>AWS</b>
+            <img src="/brand/favicon.png" width="32" height="32" alt="" />
             <span>
-              Student
+              AWS Student
               <br />
               Builder Group
             </span>

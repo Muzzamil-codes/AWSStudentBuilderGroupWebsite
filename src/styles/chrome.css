@@ -59,7 +59,7 @@
   position: relative;
 }
 .desktop-links [aria-current] {
-  color: var(--orange);
+  color: var(--brand-blue);
 }
 .desktop-links [aria-current]::after {
   position: absolute;
@@ -67,7 +67,7 @@
   bottom: 1px;
   height: 2px;
   width: 100%;
-  background: var(--orange);
+  background: var(--brand-blue);
 }
 .mobile-menu summary {
   gap: 10px;
@@ -111,7 +111,7 @@ summary::-webkit-details-marker {
 nav strong {
   display: block;
   margin-bottom: 14px;
-  color: #ffad33;
+  color: #83bfff;
 }
 .switch {
   margin-left: auto;
@@ -188,7 +188,7 @@ nav strong {
   color: var(--muted);
 }
 .directory div a:hover {
-  color: var(--orange);
+  color: var(--brand-blue);
 }
 .site-foot p {
   margin-top: 36px;

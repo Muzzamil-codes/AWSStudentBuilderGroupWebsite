@@ -25,16 +25,16 @@
   width: 8px;
   height: 8px;
   border-radius: 100%;
-  background: var(--orange);
+  background: var(--brand-blue);
   box-shadow:
-    0 0 12px #ff8c00a6,
-    0 0 0 5px #ff99001c;
+    0 0 12px #439dfea6,
+    0 0 0 5px #439dfe1c;
   margin-left: 4px;
 }
 .eyebrow span,
 .hero h1 span,
 .location svg {
-  color: var(--orange);
+  color: var(--brand-blue);
 }
 .hero p,
 .chapter p,
@@ -120,11 +120,11 @@
   justify-content: space-between;
 }
 .card:not(.btn) .button-arrow {
-  color: var(--orange);
+  color: var(--brand-blue);
 }
 .card:hover {
-  border-color: var(--orange);
-  box-shadow: 0 10px 36px #ff861213;
+  border-color: var(--brand-blue);
+  box-shadow: 0 10px 36px #439dfe22;
 }
 [data-tier='0'] .card:hover {
   transform: perspective(800px) rotateY(-5deg);

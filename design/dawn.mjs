@@ -70,9 +70,9 @@ for (let i = 0; i < w; i++) {
     const val = (base, r, g, b) =>
       Math.round(min(255, max(0, base + fade * (r * warm + g * cold + b * hot + grain * 4))));
     const k = 3 * (j * w + i);
-    pixels[k] = val(4, 222, 46, 212);
-    pixels[k + 1] = val(6, 83, 86, 182);
-    pixels[k + 2] = val(10, 14, 155, 158);
+    pixels[k] = val(4, 40, 43, 203);
+    pixels[k + 1] = val(6, 130, 81, 206);
+    pixels[k + 2] = val(10, 233, 132, 217);
   }
 }
 for (const [size, name] of [

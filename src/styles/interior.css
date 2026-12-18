@@ -26,7 +26,7 @@
 .interior h2,
 .interior-meta,
 .interior-status {
-  color: #ffae44;
+  color: #83bfff;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -53,7 +53,7 @@
   text-underline-offset: 5px;
 }
 .interior a span {
-  color: var(--orange);
+  color: var(--brand-blue);
 }
 .interior ul {
   padding: 0;

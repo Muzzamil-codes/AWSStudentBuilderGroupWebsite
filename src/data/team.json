@@ -1,1 +1,10 @@
-[]
+[
+  { "id": "mohammed-tausif-abdullah", "name": "Mohammed Tausif Abdullah", "role": "President" },
+  { "id": "anas-mirza", "name": "Anas Mirza", "role": "General Secretary" },
+  { "id": "bharath-yalamanchili", "name": "Bharath Yalamanchili", "role": "Technical Head" },
+  { "id": "shaik-mubina", "name": "Shaik Mubina", "role": "Public Relations Head" },
+  { "id": "ch-agil", "name": "Ch Agil", "role": "Events Head" },
+  { "id": "surya", "name": "Surya", "role": "Social Media Head" },
+  { "id": "ayaan", "name": "Ayaan", "role": "Design and Documentation Head" },
+  { "id": "umair-farooq", "name": "Umair Farooq", "role": "I & C Head" }
+]

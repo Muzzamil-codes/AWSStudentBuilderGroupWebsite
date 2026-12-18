@@ -10,7 +10,7 @@ const events = defineCollection({
   loader: file('src/data/events.json'),
   schema: z.object({
     title: text,
-    date: z.iso.date(),
+    date: z.iso.date().optional(),
     description: text,
     location: text.optional(),
     url: webLink.optional(),

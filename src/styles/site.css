@@ -5,7 +5,7 @@
   font-display: optional;
 }
 :root {
-  --orange: #ff9900;
+  --brand-blue: #439dfe;
   --muted: #c0c6d0;
   --line: #ffffff26;
   --bar: 80px;
@@ -48,7 +48,7 @@ button {
 }
 a:hover,
 summary:hover {
-  color: var(--orange);
+  color: var(--brand-blue);
 }
 :focus-visible {
   outline: 3px solid #63c8ff;
@@ -118,12 +118,12 @@ p {
   translate: 3px;
 }
 .primary {
-  background: var(--orange);
+  background: var(--brand-blue);
   color: #090807;
 }
 .primary:hover {
-  background: #ffb33c;
-  box-shadow: 0 0 30px #ff8d0038;
+  background: #71b6ff;
+  box-shadow: 0 0 30px #439dfe38;
   color: #090807;
 }
 .secondary {
@@ -239,8 +239,8 @@ html:is([data-tier='1'], [data-tier='2']) .world {
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #fff3a6;
-  box-shadow: 0 0 7px 2px #ff6a00;
+  background: #ddf4ff;
+  box-shadow: 0 0 7px 2px #439dfe;
 }
 .diagram {
   transition:

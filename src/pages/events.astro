@@ -5,7 +5,7 @@ import '../styles/interior.css';
 
 const description = 'Workshops, build sessions and student demos at CBIT.';
 const events = (await getCollection('events')).sort((a, b) =>
-  b.data.date.localeCompare(a.data.date) || a.data.title.localeCompare(b.data.title)
+  (b.data.date ?? '').localeCompare(a.data.date ?? '') || a.data.title.localeCompare(b.data.title)
 );
 const dateFormat = new Intl.DateTimeFormat('en-IN', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
@@ -23,7 +23,11 @@ const dateFormat = new Intl.DateTimeFormat('en-IN', {
         <ul class="interior-list">
           {events.map(({ data }) => (
             <li>
-              <time class="interior-meta" datetime={data.date}>{dateFormat.format(new Date(data.date))}</time>
+              {data.date ? (
+                <time class="interior-meta" datetime={data.date}>{dateFormat.format(new Date(data.date))}</time>
+              ) : (
+                <span class="interior-meta">Date unavailable</span>
+              )}
               <h3>{data.title}</h3>
               <p>{data.description}</p>
               {data.location && <p class="interior-meta">{data.location}</p>}

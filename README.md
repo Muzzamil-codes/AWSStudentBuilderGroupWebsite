@@ -25,14 +25,14 @@ Open the local address printed by the server. The preview serves the files in `d
 
 | Content | File | Required fields per entry |
 | --- | --- | --- |
-| Events | `src/data/events.json` | `id`, `title`, `date` (YYYY-MM-DD), `description`. Add `location` and `url` when confirmed. |
+| Events | `src/data/events.json` | `id`, `title`, `description`. Add `date` (YYYY-MM-DD), `location` and `url` when known. |
 | Projects | `src/data/projects.json` | `id`, `title`, `description`. Optional `tags` array and `url`. |
 | Team | `src/data/team.json` | `id`, `name`, `role`. Optional `bio`, profile `url`, and `photo` (a local path relative to the JSON file, such as `./photos/member.jpg`). |
 | Signup, social links and email | `src/data/club.ts` | One `{ label, href }` per contact. Use an HTTPS address or `mailto:` link. |
 
 Replace an empty JSON array with an array of objects. Give each entry a stable, unique string ID. The schema in `src/content.config.ts` checks field types at build time. Empty lists show publication notices. Rebuild after each content edit. Add only confirmed details.
 
-The home page lives in `src/pages/index.astro`. The other pages are beside it. Shared navigation, metadata and footer live in `src/layouts/Layout.astro`. The shared palette is in `src/styles/site.css`. Edit the header and footer in `chrome.css`, the home composition in `home.css` and the other pages in `interior.css`. The header and footer use a plain AWS text placeholder. When you have an authorized official dark-background file, put it in `public/brand/` and replace the two bold AWS text spans in Layout.astro with images using its native proportions. Keep the group name readable and the student-led disclaimer intact.
+The home page lives in `src/pages/index.astro`. The other pages are beside it. Shared navigation, metadata and footer live in `src/layouts/Layout.astro`. The shared palette is in `src/styles/site.css`. Edit the header and footer in `chrome.css`, the home composition in `home.css` and the other pages in `interior.css`. The original club logo is in `public/brand/club-logo.png`. The browser tab and navigation use its blue chip symbol, and the home-screen icon uses the full lockup.
 
 ## How the experience works
 

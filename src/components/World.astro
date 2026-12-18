@@ -40,14 +40,14 @@ const stars = Array.from(
         <defs>
           <radialGradient id="flare">
             <stop stop-color="#fff" />
-            <stop offset=".1" stop-color="#fff8cd" />
-            <stop offset=".23" stop-color="#ff9a24" stop-opacity=".86" />
-            <stop offset="1" stop-color="#ff5400" stop-opacity="0" />
+            <stop offset=".1" stop-color="#eaf9ff" />
+            <stop offset=".23" stop-color="#69b7ff" stop-opacity=".86" />
+            <stop offset="1" stop-color="#257ce2" stop-opacity="0" />
           </radialGradient>
           <linearGradient id="wire" x2="90%" y2="50%">
-            <stop stop-color="#ff7314" stop-opacity=".35" />
-            <stop offset=".5" stop-color="#ffb05a" />
-            <stop offset="1" stop-color="#ff6900" stop-opacity=".45" />
+            <stop stop-color="#388ae5" stop-opacity=".35" />
+            <stop offset=".5" stop-color="#8dccff" />
+            <stop offset="1" stop-color="#2e83e4" stop-opacity=".45" />
           </linearGradient>
         </defs>
         <path d={stars} stroke="#cfe4ff" stroke-opacity=".56" stroke-linecap="round" />
@@ -62,10 +62,10 @@ const stars = Array.from(
         {hubs.map(([cx, cy], i) => (
           <g>
             <circle cx={cx} cy={cy} r={i ? 15 : 32} fill="url(#flare)" />
-            <circle cx={cx} cy={cy} r={i ? 2 : 4} fill="#fffcdb" />
+            <circle cx={cx} cy={cy} r={i ? 2 : 4} fill="#e8f8ff" />
           </g>
         ))}
-        <ellipse cx="875" cy="474" rx="25" ry="10" transform="rotate(-18 875 474)" stroke="#ff962c" />
+        <ellipse cx="875" cy="474" rx="25" ry="10" transform="rotate(-18 875 474)" stroke="#69b7ff" />
       </svg>
     </div>
   </div>

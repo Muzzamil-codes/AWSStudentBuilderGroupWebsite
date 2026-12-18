@@ -57,8 +57,8 @@ void main(){
   gl_Position=clip;
   float spark=step(.927,seed)*(1.-star);
   gl_PointSize=ratio*(mix(1.85,3.4,fract(id*.374))+spark*10.)*clamp(4./-view.z,.5,2.);
-  vec3 tint=mix(vec3(.24,.53,.97),vec3(1.,.41,.07),step(.63,fract(id*.382+stage*.001)));
-  if(spark>.5||field>.1)tint=vec3(1.,.33,.06);
+  vec3 tint=mix(vec3(.24,.53,.97),vec3(.38,.78,1.),step(.63,fract(id*.382+stage*.001)));
+  if(spark>.5||field>.1)tint=vec3(.23,.61,1.);
   float alpha=mix(.25,.9,smoothstep(-1.,1.,p.z))*(.84+.16*drift);
   alpha*=mix(1.,.18,field);
   if(star>.5){alpha=.32+.26*drift;tint=vec3(.68,.79,1.);}
